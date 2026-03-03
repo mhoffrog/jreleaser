@@ -374,27 +374,27 @@ class JReleaserProjectConfigurer {
         return project.plugins.findPlugin('distribution')
     }
 
-    static void configureModel(Project project, JReleaserModel model) {
+    static void configureModel(JReleaserGradleProjectCapture gradleProjectCapture, JReleaserModel model) {
         String javaVersion = ''
-        if (project.hasProperty('targetCompatibility')) {
-            javaVersion = String.valueOf(project.findProperty('targetCompatibility'))
+        if (gradleProjectCapture.hasProperty('targetCompatibility')) {
+            javaVersion = String.valueOf(gradleProjectCapture.findProperty('targetCompatibility'))
         }
-        if (project.hasProperty('compilerRelease')) {
-            javaVersion = String.valueOf(project.findProperty('compilerRelease'))
+        if (gradleProjectCapture.hasProperty('compilerRelease')) {
+            javaVersion = String.valueOf(gradleProjectCapture.findProperty('compilerRelease'))
         }
         if (isBlank(javaVersion)) {
             javaVersion = JavaVersion.current().toString()
         }
 
         if (isBlank(model.project.languages.java.version)) model.project.languages.java.version = javaVersion
-        if (isBlank(model.project.languages.java.artifactId)) model.project.languages.java.artifactId = project.name
-        if (isBlank(model.project.languages.java.groupId)) model.project.languages.java.groupId = project.group.toString()
+        if (isBlank(model.project.languages.java.artifactId)) model.project.languages.java.artifactId = gradleProjectCapture.name
+        if (isBlank(model.project.languages.java.groupId)) model.project.languages.java.groupId = gradleProjectCapture.group.toString()
         if (!model.project.languages.java.multiProjectSet) {
-            model.project.languages.java.multiProject = !project.rootProject.childProjects.isEmpty()
+            model.project.languages.java.multiProject = gradleProjectCapture.isMultiProject()
         }
 
         if (isBlank(model.project.languages.java.mainClass)) {
-            JavaApplication application = (JavaApplication) project.extensions.findByType(JavaApplication)
+            JavaApplication application = gradleProjectCapture.javaApplication
             if (application) {
                 model.project.languages.java.mainClass = application.mainClass.orNull
                 model.project.languages.java.mainModule = application.mainModule.orNull
