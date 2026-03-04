@@ -13,6 +13,8 @@
 @rem See the License for the specific language governing permissions and
 @rem limitations under the License.
 @rem
+@rem SPDX-License-Identifier: Apache-2.0
+@rem
 
 @if "%DEBUG%"=="" @echo off
 @rem ##########################################################################
@@ -68,45 +70,11 @@ goto fail
 :execute
 @rem Setup the command line
 
-set WRAPPER_JAR="%APP_HOME%\gradle\wrapper\gradle-wrapper.jar"
-
-@REM Extension to allow automatically downloading the gradle-wrapper.jar from
-@REM https://services.gradle.org/distributions/
-@REM This allows using the gradle wrapper in projects that prohibit checking in binary data.
-@REM Copied and modified from the Maven wrapper
-set GRADLEWD_SOURCE="%APP_HOME%\gradle\wrapper\GradleWrapperDownloader.java"
-set GRADLEWD_CLASS="%APP_HOME%\gradle\wrapper\GradleWrapperDownloader.class"
-if exist %WRAPPER_JAR% (
-    if "%GRADLEW_VERBOSE%" == "true" (
-        echo "Found %WRAPPER_JAR%"
-    )
-) else (
-    if "%GRADLEW_VERBOSE%" == "true" (
-        echo "Couldn't find %WRAPPER_JAR%, downloading it ..."
-    )
-
-    if exist "%GRADLEWD_SOURCE%" (
-        if not exist "%GRADLEWD_CLASS%" (
-            if "%GRADLEW_VERBOSE%" == "true" (
-              echo " - Compiling GradleWrapperDownloader.java ..."
-            )
-            "%JAVA_HOME%/bin/javac.exe" --release 11 -encoding UTF-8 "%GRADLEWD_SOURCE%"
-        )
-        if exist "%GRADLEWD_CLASS%" (
-            if "%GRADLEW_VERBOSE%" == "true" (
-              echo " - Running GradleWrapperDownloader.java ..."
-            )
-            "%JAVA_HOME%/bin/java.exe" -classpath gradle\wrapper -Dfile.encoding=UTF-8 GradleWrapperDownloader "%APP_HOME%"
-        )
-    )
-)
-@REM End of extension
-
-set CLASSPATH=%WRAPPER_JAR%
+set CLASSPATH=
 
 
 @rem Execute Gradle
-"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" org.gradle.wrapper.GradleWrapperMain %*
+"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" -jar "%APP_HOME%\gradle\wrapper\gradle-wrapper.jar" %*
 
 :end
 @rem End local scope for the variables with windows NT shell

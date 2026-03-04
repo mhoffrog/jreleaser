@@ -35,11 +35,15 @@ dependencies {
     compileOnly "dev.gradleplugins:gradle-api:$gradleVersion"
     api "org.kordamp.gradle:base-gradle-plugin:$kordampVersion"
 
-    api project(':jreleaser-engine')
+    //api project(':jreleaser-engine')
+    api 'org.jreleaser:jreleaser-engine:1.23.0'
     //config
-    api project(':jreleaser-config-yaml')
-    api project(':jreleaser-config-toml')
-    api project(':jreleaser-config-json')
+    //api project(':jreleaser-config-yaml')
+    api 'org.jreleaser:jreleaser-config-yaml:1.23.0'
+    //api project(':jreleaser-config-toml')
+    api 'org.jreleaser:jreleaser-config-toml:1.23.0'
+    //api project(':jreleaser-config-json')
+    api 'org.jreleaser:jreleaser-config-json:1.23.0'
 }
 
 processResources {
